@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Modi vs Rahul | Live Dice Battle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070a12;--orange:#ff7900;--blue:#1685ff;--panel:#111827}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:#fff;font-family:Inter,Arial,sans-serif}
+body{display:grid;place-items:center}
+.game{width:min(100vw,520px);height:100dvh;min-height:500px;position:relative;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 40%,#1b2940 0%,#090d17 58%,#05070d 100%)}
+.game:before{content:"";position:absolute;inset:-50%;pointer-events:none;background:conic-gradient(from 0deg,transparent,#ff790010,transparent,#1685ff10,transparent);animation:ambient 18s linear infinite}
+@keyframes ambient{to{transform:rotate(360deg)}}
+header,.battle-area,.footer{position:relative;z-index:1}
+header{padding:12px 14px 10px;background:#101725eF;border-bottom:1px solid #334155}
+.top{display:flex;justify-content:space-between;align-items:center}
+.live{font-weight:900;letter-spacing:1.5px;font-size:13px;display:flex;gap:8px;align-items:center}
+.live-dot{width:9px;height:9px;background:#ff3030;border-radius:50%;box-shadow:0 0 14px #ff3030;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
+.controls{display:flex;gap:7px}
+.icon-btn{height:36px;min-width:37px;padding:0 8px;border:1px solid #40506a;border-radius:10px;background:#202c3e;color:white;font-size:17px;cursor:pointer}
+.timer-section{text-align:center;padding:8px 0 9px}
+.timer{font-size:clamp(43px,12vw,64px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-2px;text-shadow:0 0 22px #fff4}
+.hook{font-size:clamp(13px,3.5vw,18px);font-weight:900;margin-top:7px;letter-spacing:.5px}
+.subhook{font-size:10px;color:#9eabc0;margin-top:4px;font-weight:700;letter-spacing:1px}
+.progress{height:7px;display:flex;background:#273449;border-radius:20px;overflow:hidden}
+#bar1{width:0;background:linear-gradient(90deg,#ff7900,#ffbd4a);transition:width .25s}
+#bar2{width:0;background:linear-gradient(90deg,#1685ff,#62c5ff);transition:width .25s}
+.battle-area{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px 10px}
+.party{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:space-around;padding:12px 5px;border-radius:19px;position:relative;overflow:hidden;transition:filter .2s,transform .2s}
+.party.orange{background:linear-gradient(155deg,#42230f,#171923 65%);border:1px solid #ff790099;box-shadow:inset 0 0 30px #ff790020,0 0 20px #ff790015}
+.party.blue{background:linear-gradient(155deg,#102d50,#171923 65%);border:1px solid #1685ff99;box-shadow:inset 0 0 30px #1685ff20,0 0 20px #1685ff15}
+.party.active{transform:scale(1.015);filter:brightness(1.22)}
+.party.active:after{content:"";position:absolute;inset:0;border:2px solid currentColor;border-radius:19px;pointer-events:none;animation:ring .6s ease-out}
+@keyframes ring{0%{opacity:1;box-shadow:inset 0 0 28px currentColor}100%{opacity:0;box-shadow:inset 0 0 0 currentColor}}
+.party-name{text-align:center;font-size:clamp(13px,3.7vw,18px);font-weight:900;line-height:1.15;overflow-wrap:anywhere}
+.orange .party-name,.orange .score{color:#ff9b42}.blue .party-name,.blue .score{color:#64b5ff}
+.avatar-wrap{width:clamp(90px,25vw,132px);height:clamp(90px,25vw,132px);position:relative}
+.avatar{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid currentColor;background:#263244;box-shadow:0 0 22px currentColor;animation:float 3.4s ease-in-out infinite}
+.orange .avatar{color:var(--orange)}.blue .avatar{color:var(--blue);animation-delay:-1.7s}
+@keyframes float{50%{transform:translateY(-5px)}}
+.score-label{font-size:10px;color:#aebbd0;font-weight:900;letter-spacing:1.3px}
+.score{font-size:clamp(40px,11vw,62px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 0 20px currentColor}
+.score.bump{animation:bump .35s ease}
+@keyframes bump{50%{transform:scale(1.22)}}
+.dice{width:clamp(62px,17vw,86px);height:clamp(62px,17vw,86px);background:linear-gradient(145deg,#fff,#cbd5e1);border-radius:15px;padding:11px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:4px;box-shadow:0 8px 20px #0009}
+.dice.rolling{animation:shake .09s infinite alternate}
+@keyframes shake{from{transform:rotate(-9deg) scale(.94)}to{transform:rotate(9deg) scale(1.05)}}
+.dot{border-radius:50%;background:transparent}.dot.on{background:#17202d;box-shadow:inset 0 1px 2px #0008}
+.roll-info{font-size:10px;color:#b7c3d5;font-weight:800;letter-spacing:.5px}.roll-info b{color:white}
+.footer{padding:8px 13px 13px;background:linear-gradient(transparent,#070a12 25%)}
+.start-btn{width:100%;height:51px;border:0;border-radius:14px;background:linear-gradient(100deg,#ff7900,#ed3e45);color:#fff;font-size:15px;font-weight:900;letter-spacing:1px;box-shadow:0 5px 24px #ff790045;cursor:pointer}
+.start-btn:disabled{opacity:.65}
+.status{text-align:center;color:#8e9bb0;font-size:10px;margin-top:7px;font-weight:700;letter-spacing:.6px}
+.result-overlay{position:absolute;inset:0;z-index:5;background:#050810f5;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;overflow:hidden}
+.result-overlay.show{display:flex}
+#fireworks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.result-title,.result-image,.result-name,.result-score,.result-message,.replay-btn{position:relative;z-index:1}
+.result-title{font-size:clamp(27px,8vw,39px);font-weight:900;margin-bottom:15px}
+.result-image{width:145px;height:145px;object-fit:cover;border-radius:50%;border:5px solid white;box-shadow:0 0 35px #fff8;margin-bottom:15px}
+.result-name{font-size:27px;font-weight:900}
+.result-score{font-size:48px;font-weight:900;margin-top:4px}
+.result-message{font-size:13px;color:#bdc7d5;margin-top:7px}
+.replay-btn{margin-top:25px;padding:14px 30px;border:0;border-radius:12px;background:linear-gradient(100deg,#ff7900,#1685ff);color:white;font-weight:900;font-size:14px}
+.note{font-size:9px;color:#77869d;text-align:center;margin-top:7px}
+@media(max-height:680px){header{padding:7px 11px 6px}.timer-section{padding:5px 0}.timer{font-size:clamp(37px,10vw,51px)}.battle-area{padding:7px;gap:7px}.party{padding:7px 4px}.avatar-wrap{width:clamp(78px,21vw,105px);height:clamp(78px,21vw,105px)}.footer{padding:5px 10px 8px}.start-btn{height:44px}}
+@media(min-width:700px){.game{height:min(100dvh,920px);border-left:1px solid #263449;border-right:1px solid #263449}}
+</style>
+</head>
+<body>
+<div class="game">
+<header>
+ <div class="top">
+  <div class="live"><span class="live-dot"></span> LIVE BATTLE</div>
+  <div class="controls">
+   <button class="icon-btn" id="muteBtn" title="Toggle sound" onclick="toggleMute()">🔊</button>
+   <button class="icon-btn" title="Reset" onclick="resetBattle()">↻</button>
+   <button class="icon-btn" title="Fullscreen" onclick="toggleFullscreen()">⛶</button>
+  </div>
+ </div>
+ <div class="timer-section">
+  <div class="timer" id="timer">30:00</div>
+  <div class="hook">MODI 🆚 RAHUL — WHO WILL WIN?</div>
+  <div class="subhook">30 MINUTE DICE BATTLE • LIVE SCORE</div>
+ </div>
+ <div class="progress"><div id="bar1"></div><div id="bar2"></div></div>
+</header>
+<main class="battle-area">
+ <section class="party orange" id="party1">
+  <div class="party-name">NARENDRA MODI</div>
+  <div class="avatar-wrap"><img class="avatar" id="image1" alt="Narendra Modi portrait"></div>
+  <div class="score-label">TOTAL SCORE</div><div class="score" id="score1">0</div>
+  <div class="dice" id="dice1"></div>
+  <div class="roll-info">ROLLS: <b id="rolls1">0</b> / 900</div>
+ </section>
+ <section class="party blue" id="party2">
+  <div class="party-name">RAHUL GANDHI</div>
+  <div class="avatar-wrap"><img class="avatar" id="image2" alt="Rahul Gandhi portrait"></div>
+  <div class="score-label">TOTAL SCORE</div><div class="score" id="score2">0</div>
+  <div class="dice" id="dice2"></div>
+  <div class="roll-info">ROLLS: <b id="rolls2">0</b> / 900</div>
+ </section>
+</main>
+<div class="footer">
+ <button class="start-btn" id="startBtn" onclick="startBattle()">⚡ START BATTLE</button>
+ <div class="status" id="status">BATTLE WILL START WHEN YOU PRESS THE BUTTON</div>
+ <div class="note">For livestream display • Scores are generated by virtual dice rolls</div>
+</div>
+<div class="result-overlay" id="resultOverlay">
+ <canvas id="fireworks"></canvas>
+ <div class="result-title" id="resultTitle">🏆 WINNER!</div>
+ <img class="result-image" id="resultImage" alt="Winner portrait">
+ <div class="result-name" id="resultName"></div>
+ <div class="result-score" id="resultScore"></div>
+ <div class="result-message" id="resultMessage"></div>
+ <button class="replay-btn" onclick="resetBattle()">↻ PLAY AGAIN</button>
+</div>
+</div>
+<script>
+const PARTY_1={name:"NARENDRA MODI",image:"https://commons.wikimedia.org/wiki/Special:FilePath/The_official_portrait_of_Shri_Narendra_Modi,_the_Prime_Minister_of_the_Republic_of_India.jpg"};
+const PARTY_2={name:"RAHUL GANDHI",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Rahul_Gandhi_(Portrait).png"};
+const TOTAL_SECONDS=1800, ROLLS_PER_PARTY=900;
+const patterns={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const state={running:false,finished:false,muted:false,time:TOTAL_SECONDS,step:0,scores:[0,0],rolls:[0,0],timer:null,rollBusy:false,audio:null,raf:null};
+const $=id=>document.getElementById(id);
+function setupDice(n){$("dice"+n).innerHTML=Array.from({length:9},(_,i)=>`<span class="dot ${i===4?"on":""}"></span>`).join("");}
+function showDice(p,n){$("dice"+p).querySelectorAll(".dot").forEach((d,i)=>d.classList.toggle("on",patterns[n].includes(i)));}
+function setPortrait(img,party){img.src=party.image;img.onerror=()=>{img.onerror=null;img.src="https://ui-avatars.com/api/?name="+encodeURIComponent(party.name)+"&background=263244&color=ffffff&size=256&bold=true";};}
+function audio(){if(state.muted)return null;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;if(!state.audio)state.audio=new C();if(state.audio.state==="suspended")state.audio.resume();return state.audio;}catch(e){return null;}}
+function tone(freq,dur=.12,type="sine",vol=.08){const a=audio();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.001,a.currentTime);g.gain.exponentialRampToValueAtTime(vol,a.currentTime+.015);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+dur);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+dur+.03);}
+function diceSound(){tone(180+Math.random()*100,.07,"triangle",.08);}
+function render(){for(let i=0;i<2;i++){const p=i+1;$("score"+p).textContent=state.scores[i].toLocaleString("en-IN");$("rolls"+p).textContent=state.rolls[i];$("bar"+i).style.width=(state.rolls[i]/ROLLS_PER_PARTY*50)+"%";}}
+function fmt(t){return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");}
+function roll(p){if(state.rollBusy||!state.running)return;state.rollBusy=true;const dice=$("dice"+p),card=$("party"+p);dice.classList.add("rolling");card.classList.add("active");let ticks=0;const spin=setInterval(()=>{showDice(p,1+Math.floor(Math.random()*6));diceSound();if(++ticks>=5){clearInterval(spin);const value=1+Math.floor(Math.random()*6);showDice(p,value);dice.classList.remove("rolling");card.classList.remove("active");state.scores[p-1]+=value;state.rolls[p-1]++;const score=$("score"+p);score.classList.remove("bump");void score.offsetWidth;score.classList.add("bump");render();state.rollBusy=false;if(state.time===0&&state.rolls[0]===ROLLS_PER_PARTY&&state.rolls[1]===ROLLS_PER_PARTY)finishBattle();}},75);}
+function startBattle(){if(state.running)return;if(state.finished)resetBattle();audio();state.running=true;state.step=0;state.time=TOTAL_SECONDS;state.scores=[0,0];state.rolls=[0,0];state.rollBusy=false;$("resultOverlay").classList.remove("show");$("startBtn").disabled=true;$("startBtn").textContent="⚡ BATTLE IN PROGRESS";$("status").textContent="DICE ROLLING • MAY THE BEST SCORE WIN";render();$("timer").textContent=fmt(TOTAL_SECONDS);state.timer=setInterval(()=>{if(!state.running)return;state.step++;state.time=Math.max(0,TOTAL_SECONDS-state.step);$("timer").textContent=fmt(state.time);if(state.step%2===1)roll(1);else roll(2);if(state.time===0){clearInterval(state.timer);state.timer=null;$("status").textContent="FINAL ROLLS... CALCULATING WINNER";const wait=setInterval(()=>{if(!state.rollBusy){clearInterval(wait);finishBattle();}},100);}},1000);}
+function finishBattle(){if(state.finished)return;state.running=false;state.finished=true;clearInterval(state.timer);$("timer").textContent="00:00";const winner=state.scores[0]===state.scores[1]?0:(state.scores[0]>state.scores[1]?1:2);if(winner===0){$("resultTitle").textContent="🤝 IT'S A DRAW!";$("resultName").textContent="WHAT A BATTLE!";$("resultImage").style.display="none";$("resultScore").textContent=state.scores[0].toLocaleString("en-IN")+" — "+state.scores[1].toLocaleString("en-IN");$("resultMessage").textContent="Both sides finished with the same score.";}else{const party=winner===1?PARTY_1:PARTY_2;$("resultTitle").textContent="🏆 WINNER!";$("resultName").textContent=party.name;$("resultImage").style.display="block";setPortrait($("resultImage"),party);$("resultScore").textContent=state.scores[winner-1].toLocaleString("en-IN")+" POINTS";$("resultMessage").textContent="Final score: "+PARTY_1.name+" "+state.scores[0].toLocaleString("en-IN")+" | "+PARTY_2.name+" "+state.scores[1].toLocaleString("en-IN");} $("resultOverlay").classList.add("show");$("startBtn").disabled=false;$("startBtn").textContent="⚡ START NEW BATTLE";$("status").textContent="BATTLE FINISHED";tone(660,.3,"sine",.12);setTimeout(()=>tone(880,.45,"sine",.12),180);launchFireworks();}
+function resetBattle(){clearInterval(state.timer);state.running=false;state.finished=false;state.rollBusy=false;state.step=0;state.time=TOTAL_SECONDS;state.scores=[0,0];state.rolls=[0,0];$("timer").textContent="30:00";$("resultOverlay").classList.remove("show");$("resultImage").style.display="block";$("startBtn").disabled=false;$("startBtn").textContent="⚡ START BATTLE";$("status").textContent="BATTLE WILL START WHEN YOU PRESS THE BUTTON";for(let p=1;p<=2;p++){showDice(p,1);$("dice"+p).classList.remove("rolling");$("party"+p).classList.remove("active");}render();if(state.raf)cancelAnimationFrame(state.raf);}
+function toggleMute(){state.muted=!state.muted;$("muteBtn").textContent=state.muted?"🔇":"🔊";if(!state.muted)tone(520,.1);}
+function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen?.().catch(()=>{});}else document.exitFullscreen?.();}
+function launchFireworks(){const c=$("fireworks"),ctx=c.getContext("2d");c.width=c.clientWidth*devicePixelRatio;c.height=c.clientHeight*devicePixelRatio;ctx.scale(devicePixelRatio,devicePixelRatio);const w=c.clientWidth,h=c.clientHeight;let particles=[];for(let k=0;k<7;k++){const x=Math.random()*w,y=h*(.18+Math.random()*.48);for(let i=0;i<65;i++){const a=Math.PI*2*i/65,s=1+Math.random()*4;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:55+Math.random()*25,color:`hsl(${Math.random()*360},100%,65%)`});}}function frame(){ctx.clearRect(0,0,w,h);particles=particles.filter(p=>p.life-->0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.99;ctx.globalAlpha=Math.max(0,p.life/70);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,2.2,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;if(particles.length)state.raf=requestAnimationFrame(frame);}frame();}
+setupDice(1);setupDice(2);setPortrait($("image1"),PARTY_1);setPortrait($("image2"),PARTY_2);render();
+</script>
+</body>
+</html>
